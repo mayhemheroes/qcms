@@ -1,0 +1,22 @@
+[package]
+name = "qcms-kat"
+version = "0.0.0"
+authors = ["mayhem integration"]
+publish = false
+edition = "2018"
+
+# Standalone package — do NOT let cargo fold this into any parent workspace (upstream qcms has
+# no [workspace] table of its own; without this qcms could otherwise get treated as this crate's
+# workspace root via the path dependency below, which is not what we want).
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "qcms_kat"
+path = "kat.rs"
+test = false
+doc = false
+
+[dependencies.qcms]
+path = "../.."
+features = ["c_bindings"]

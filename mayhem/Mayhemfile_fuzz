@@ -1,0 +1,9 @@
+project: qcms
+target: fuzz
+cmds:
+  - cmd: /mayhem/bin/fuzz
+    libfuzzer: true
+    dictionary: /mayhem/bin/fuzz.dict
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz/testsuite
